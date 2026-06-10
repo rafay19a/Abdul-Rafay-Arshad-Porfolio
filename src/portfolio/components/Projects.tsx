@@ -8,6 +8,7 @@ const projects = [
     impact: "60% reduction in HR workload",
     description: "An automated recruitment ecosystem using semantic search and voice-based AI interviewing. Built with Whisper, LLMs, and Streamlit.",
     link: "#",
+    image: "/works/hired-by-ai.png",
     tags: ["NLP", "LLM", "Whisper", "Python"]
   },
   {
@@ -16,6 +17,7 @@ const projects = [
     impact: "Premium Skincare Platform",
     description: "A full-stack commerce engine designed for high-end organic products. Focused on SEO, speed, and conversion architecture.",
     link: "https://buttertuneskincare.com/",
+    image: "/works/buttertune.png",
     tags: ["Full Stack", "E-commerce", "SEO"]
   },
   {
@@ -24,6 +26,7 @@ const projects = [
     impact: "International Expansion",
     description: "Digital storefront for premium organic candles, facilitating market expansion from Pakistan to France with localized experiences.",
     link: "https://shama-e-hayat.vercel.app",
+    image: "/works/shama-e-hayat.png",
     tags: ["Next.js", "Internationalization", "UX"]
   },
   {
@@ -32,6 +35,7 @@ const projects = [
     impact: "Brand Digitization",
     description: "A sophisticated web presence for an American restaurant, focusing on visual storytelling and seamless reservation flows.",
     link: "https://ora-de-nuit.vercel.app",
+    image: "/works/ora-de-nuit.png",
     tags: ["React", "UI/UX", "Hospitality"]
   },
   {
@@ -40,6 +44,7 @@ const projects = [
     impact: "Hospitality Scaling",
     description: "Property management system specifically engineered for resorts in Kashmir. Handles enterprise bookings and guest logic.",
     link: "https://roameo-pms.vercel.app/",
+    image: "/works/roameo-pms.png",
     tags: ["SaaS", "Management", "Property Tech"]
   },
   {
@@ -48,6 +53,7 @@ const projects = [
     impact: "Heritage Tech",
     description: "Specialized platform for Sikh heritage tourism. Built with focus on accessibility and modern travel flows.",
     link: "https://kartarpur-journey-2uev.vercel.app",
+    image: "/works/kartarpur-journey.png",
     tags: ["Next.js", "UX", "Travel"]
   }
 ];
@@ -74,9 +80,15 @@ export const Projects = () => {
               className="grid grid-cols-1 md:grid-cols-12 gap-12 group"
             >
               <div className="md:col-span-7 overflow-hidden bg-white/5 aspect-[16/9] relative">
-                <div className="absolute inset-0 flex items-center justify-center opacity-20 group-hover:scale-105 transition-transform duration-1000">
+                <div className="absolute inset-0 flex items-center justify-center opacity-20">
                   <span className="text-[10vw] font-bold tracking-tighter uppercase opacity-10">{project.title.slice(0, 2)}</span>
                 </div>
+                <img
+                  src={project.image}
+                  alt={`${project.title} homepage`}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-1000"
+                />
                 <a href={project.link} target="_blank" rel="noreferrer" className="absolute inset-0 z-10 cursor-none" />
               </div>
 
