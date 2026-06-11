@@ -60,64 +60,80 @@ const projects = [
 
 export const Projects = () => {
   return (
-    <section id="projects" className="py-48 bg-black px-6 md:px-12 relative border-t border-white/5">
+    <section id="projects" className="pt-20 pb-28 md:pt-28 md:pb-40 bg-black px-6 md:px-12 relative">
       <div className="max-w-screen-2xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-baseline mb-32 border-b border-white/10 pb-24">
-          <h2 className="text-[8vw] md:text-[5vw] font-medium tracking-tighter-premium mb-8 md:mb-0">Selected<br />Works.</h2>
-          <p className="text-white/40 max-w-sm font-light text-lg italic">
-            "Engineering solutions that redefine how humans interact with technology."
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end mb-20 md:mb-28 border-b border-white/10 pb-12 md:pb-16">
+          <div className="md:col-span-7">
+            <span className="text-[9px] uppercase tracking-[0.4em] text-white/35 block mb-6">01 / Portfolio</span>
+            <h2 className="text-[15vw] md:text-[6vw] leading-[0.9] font-medium tracking-tighter-premium">Selected<br />Works.</h2>
+          </div>
+          <p className="md:col-span-4 md:col-start-9 text-white/45 max-w-md font-light text-base md:text-lg leading-relaxed">
+            Product-minded engineering across AI, commerce, hospitality, and travel. Each build pairs a measurable outcome with a distinct digital experience.
           </p>
         </div>
 
-        <div className="space-y-48">
-          {projects.map((project) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-12 group"
-            >
-              <div className="md:col-span-7 overflow-hidden bg-white/5 aspect-[16/9] relative">
-                <div className="absolute inset-0 flex items-center justify-center opacity-20">
-                  <span className="text-[10vw] font-bold tracking-tighter uppercase opacity-10">{project.title.slice(0, 2)}</span>
-                </div>
-                <img
-                  src={project.image}
-                  alt={`${project.title} homepage`}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-1000"
-                />
-                <a href={project.link} target="_blank" rel="noreferrer" className="absolute inset-0 z-10 cursor-none" />
-              </div>
+        <div className="space-y-24 md:space-y-36">
+          {projects.map((project, index) => {
+            const isReversed = index % 2 === 1;
 
-              <div className="md:col-span-5 flex flex-col justify-between py-4">
-                <div>
-                  <div className="flex justify-between items-baseline mb-12">
-                    <span className="text-[10px] uppercase tracking-[0.3em] text-white/40">{project.category}</span>
-                    <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-white/80">{project.impact}</span>
-                  </div>
-                  
-                  <h3 className="text-5xl font-medium tracking-tighter mb-8 group-hover:translate-x-2 transition-transform duration-500">{project.title}</h3>
-                  <p className="text-white/50 text-xl font-light leading-relaxed mb-12">
-                    {project.description}
-                  </p>
-                </div>
-
-                <div>
-                  <div className="flex flex-wrap gap-x-8 gap-y-4 mb-12">
-                    {project.tags.map(tag => (
-                        <span key={tag} className="text-[10px] uppercase tracking-widest text-white/30">{tag}</span>
-                    ))}
-                  </div>
-                  <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] font-bold group-hover:gap-4 transition-all">
-                    View Project <ArrowUpRight className="w-4 h-4" />
+            return (
+              <motion.article
+                key={project.title}
+                initial={{ opacity: 0, y: 56 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-12%" }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 lg:gap-20 group items-stretch"
+              >
+                <div className={`order-1 md:col-span-7 ${isReversed ? 'md:order-2' : 'md:order-1'}`}>
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.title} project`}
+                    data-cursor="view"
+                    className="project-visual block"
+                  >
+                    <img
+                      src={project.image}
+                      alt={`${project.title} homepage`}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/[0.03]" aria-hidden="true" />
+                    <span className="absolute top-4 left-4 md:top-6 md:left-6 rounded-full border border-white/15 bg-black/45 backdrop-blur-md px-4 py-2 text-[9px] uppercase tracking-[0.28em] text-white/70">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
                   </a>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+
+                <div className={`order-2 md:col-span-5 flex flex-col justify-between border-t border-white/10 pt-6 md:py-6 ${isReversed ? 'md:order-1' : 'md:order-2'}`}>
+                  <div>
+                    <div className="flex justify-between gap-6 items-start mb-10">
+                      <span className="text-[9px] uppercase tracking-[0.3em] text-white/35">{project.category}</span>
+                      <span className="text-[9px] uppercase tracking-[0.18em] text-right font-medium text-white/70">{project.impact}</span>
+                    </div>
+
+                    <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter-premium mb-6 transition-transform duration-500 group-hover:translate-x-1">{project.title}</h3>
+                    <p className="text-white/50 text-base md:text-lg font-light leading-relaxed max-w-xl">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-10 md:mt-16">
+                    <div className="flex flex-wrap gap-2 mb-8">
+                      {project.tags.map(tag => (
+                        <span key={tag} className="rounded-full border border-white/10 px-3 py-1.5 text-[9px] uppercase tracking-widest text-white/35 transition-colors group-hover:border-white/20 group-hover:text-white/55">{tag}</span>
+                      ))}
+                    </div>
+                    <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] font-bold border-b border-white/20 pb-2 hover:border-white transition-colors">
+                      View Project <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    </a>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-black text-white antialiased selection:bg-white selection:text-black;
     font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
@@ -21,6 +25,11 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #333;
   }
+
+  :focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 5px;
+  }
 }
 
 @layer utilities {
@@ -29,5 +38,273 @@
   }
   .border-hairline {
     border-width: 0.5px;
+  }
+
+  .glass-card {
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 500ms ease,
+      background-color 500ms ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.17);
+    background-color: rgba(255, 255, 255, 0.025);
+  }
+}
+
+.tech-marquee {
+  position: relative;
+  padding-block: 2.5rem 3rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.035), transparent 48%),
+    rgba(255, 255, 255, 0.012);
+}
+
+.tech-marquee::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.16), transparent);
+  pointer-events: none;
+}
+
+.marquee-shell {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  /* Top padding leaves room for tooltips to float above the logos. */
+  padding-block: 3.25rem 0.5rem;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 44s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track,
+.marquee-shell:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-set {
+  display: flex;
+  align-items: center;
+  gap: clamp(3.5rem, 6vw, 7rem);
+  padding-right: clamp(3.5rem, 6vw, 7rem);
+  flex-shrink: 0;
+}
+
+.marquee-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: clamp(3rem, 3.5vw, 3.5rem);
+  height: clamp(3rem, 3.5vw, 3.5rem);
+  color: rgba(255, 255, 255, 0.92);
+  outline: none;
+  transition:
+    color 400ms ease,
+    filter 400ms ease;
+}
+
+.marquee-item:hover,
+.marquee-item:focus-visible {
+  color: #ffffff;
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.22));
+}
+
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marquee-item:hover .brand-logo,
+.marquee-item:focus-visible .brand-logo {
+  transform: scale(1.12) translateZ(0);
+}
+
+.marquee-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.85rem);
+  left: 50%;
+  z-index: 10;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(18, 18, 21, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translate(-50%, 7px);
+  pointer-events: none;
+  transition:
+    opacity 240ms ease,
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marquee-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.marquee-item:hover .marquee-tooltip,
+.marquee-item:focus-visible .marquee-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Custom cursor — only hides native cursors while the custom one is mounted,
+   so touch and reduced-motion users keep the browser default. */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.cursor-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.18);
+}
+
+@supports (backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px)) {
+  .cursor-circle.is-view {
+    backdrop-filter: blur(6px) saturate(1.1);
+    -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  }
+}
+
+.cursor-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  /* Balances the trailing letter-space so the word sits optically centered. */
+  text-indent: 0.32em;
+  color: #0a0a0a;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.project-visual {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  transition:
+    border-color 500ms ease,
+    box-shadow 500ms ease,
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-visual img {
+  transition:
+    transform 1200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 700ms ease;
+}
+
+.project-visual:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 0 56px rgba(255, 255, 255, 0.07),
+    0 32px 100px rgba(0, 0, 0, 0.45);
+  transform: translateY(-4px);
+}
+
+.project-visual:hover img {
+  filter: brightness(1.08);
+}
+
+.experience-glow {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.035), transparent 25%),
+    linear-gradient(to right, transparent 33%, rgba(255, 255, 255, 0.018) 33.1%, transparent 33.2%);
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  .tech-marquee {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .marquee-shell {
+    padding-block: 3rem 0.5rem;
+    mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  }
+
+  .marquee-track {
+    animation-duration: 36s;
+  }
+
+  .marquee-set {
+    gap: 3.25rem;
+    padding-right: 3.25rem;
+  }
+
+  .marquee-item {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .project-visual {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .glass-card,
+  .project-visual,
+  .project-visual img,
+  .marquee-item,
+  .brand-logo,
+  .marquee-tooltip {
+    transition-duration: 0.01ms;
   }
 }
