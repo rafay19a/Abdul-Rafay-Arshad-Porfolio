@@ -3,13 +3,37 @@
 @tailwind utilities;
 
 @layer base {
+  /* Section-level theming. Components reference the fg/bg/accent tokens and a
+     wrapper class flips these variables so the same markup renders correctly
+     on a navy (dark) or light background. RGB triplets keep `/ <alpha>` working. */
+  :root,
+  .theme-dark {
+    --bg: 10 16 36;        /* navy 900 */
+    --bg-soft: 17 26 51;   /* navy 800 */
+    --fg: 255 255 255;
+    --accent: 91 140 255;  /* electric blue */
+  }
+
+  .theme-light {
+    --bg: 245 246 251;     /* paper */
+    --bg-soft: 255 255 255;
+    --fg: 10 16 36;        /* navy ink */
+    --accent: 47 90 230;   /* deeper blue for contrast on light */
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-black text-white antialiased selection:bg-white selection:text-black;
+    @apply bg-bg text-fg antialiased;
+    background-color: rgb(10 16 36); /* navy base behind everything */
     font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: #ffffff;
   }
 
   /* Custom high-end scrollbar */
@@ -17,17 +41,17 @@
     width: 4px;
   }
   ::-webkit-scrollbar-track {
-    background: #000;
+    background: #070b18;
   }
   ::-webkit-scrollbar-thumb {
-    background: #222;
+    background: #26365c;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #333;
+    background: rgb(var(--accent));
   }
 
   :focus-visible {
-    outline: 1px solid rgba(255, 255, 255, 0.8);
+    outline: 1px solid rgb(var(--accent) / 0.8);
     outline-offset: 5px;
   }
 }
@@ -42,18 +66,20 @@
 
   .glass-card {
     background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
-    border: 1px solid rgba(255, 255, 255, 0.08);
+      linear-gradient(145deg, rgb(var(--fg) / 0.045), rgb(var(--fg) / 0.012));
+    border: 1px solid rgb(var(--fg) / 0.08);
     transition:
       transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
       border-color 500ms ease,
-      background-color 500ms ease;
+      background-color 500ms ease,
+      box-shadow 500ms ease;
   }
 
   .glass-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(255, 255, 255, 0.17);
-    background-color: rgba(255, 255, 255, 0.025);
+    border-color: rgb(var(--accent) / 0.5);
+    background-color: rgb(var(--fg) / 0.025);
+    box-shadow: 0 18px 50px rgb(var(--accent) / 0.12);
   }
 }
 
@@ -62,8 +88,8 @@
   padding-block: 2.5rem 3rem;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.035), transparent 48%),
-    rgba(255, 255, 255, 0.012);
+    radial-gradient(circle at 50% 0%, rgb(var(--accent) / 0.08), transparent 48%),
+    rgb(var(--fg) / 0.012);
 }
 
 .tech-marquee::after {
@@ -71,7 +97,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 1px;
-  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.16), transparent);
+  background: linear-gradient(to right, transparent, rgb(var(--accent) / 0.35), transparent);
   pointer-events: none;
 }
 
@@ -113,7 +139,7 @@
   flex: 0 0 auto;
   width: clamp(3rem, 3.5vw, 3.5rem);
   height: clamp(3rem, 3.5vw, 3.5rem);
-  color: rgba(255, 255, 255, 0.92);
+  color: rgb(var(--fg) / 0.92);
   outline: none;
   transition:
     color 400ms ease,
@@ -122,8 +148,8 @@
 
 .marquee-item:hover,
 .marquee-item:focus-visible {
-  color: #ffffff;
-  filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.22));
+  color: rgb(var(--accent));
+  filter: drop-shadow(0 0 18px rgb(var(--accent) / 0.45));
 }
 
 .brand-logo {
@@ -150,13 +176,13 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.95);
-  background: rgba(18, 18, 21, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  background: rgba(10, 16, 36, 0.82);
+  border: 1px solid rgb(var(--accent) / 0.4);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow:
-    0 10px 28px rgba(0, 0, 0, 0.5),
+    0 10px 28px rgba(7, 11, 24, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   opacity: 0;
   transform: translate(-50%, 7px);
@@ -173,7 +199,7 @@
   left: 50%;
   transform: translateX(-50%);
   border: 5px solid transparent;
-  border-top-color: rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(10, 16, 36, 0.82);
 }
 
 .marquee-item:hover .marquee-tooltip,
@@ -182,76 +208,43 @@
   transform: translate(-50%, 0);
 }
 
-/* Custom cursor — only hides native cursors while the custom one is mounted,
-   so touch and reduced-motion users keep the browser default. */
-.has-custom-cursor,
-.has-custom-cursor * {
-  cursor: none !important;
-}
-
-.cursor-circle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.18);
-}
-
-@supports (backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px)) {
-  .cursor-circle.is-view {
-    backdrop-filter: blur(6px) saturate(1.1);
-    -webkit-backdrop-filter: blur(6px) saturate(1.1);
-  }
-}
-
-.cursor-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.32em;
-  /* Balances the trailing letter-space so the word sits optically centered. */
-  text-indent: 0.32em;
-  color: #0a0a0a;
-  white-space: nowrap;
-  user-select: none;
-}
-
+/* Padded navy mat around each project screenshot. The image lives in
+   .project-frame so it sits inside a border rather than bleeding edge-to-edge. */
 .project-visual {
   position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  padding: 0.625rem;
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(145deg, rgb(var(--accent) / 0.06), rgb(var(--fg) / 0.02));
+  border: 1px solid rgb(var(--fg) / 0.1);
+  box-shadow: 0 24px 80px rgba(7, 11, 24, 0.4);
   transition:
     border-color 500ms ease,
     box-shadow 500ms ease,
     transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-visual img {
-  transition:
-    transform 1200ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 700ms ease;
-}
-
 .project-visual:hover {
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgb(var(--accent) / 0.55);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 0 56px rgba(255, 255, 255, 0.07),
-    0 32px 100px rgba(0, 0, 0, 0.45);
-  transform: translateY(-4px);
+    0 32px 100px rgba(7, 11, 24, 0.5),
+    0 0 0 1px rgb(var(--accent) / 0.3),
+    0 20px 60px rgb(var(--accent) / 0.22);
+  transform: translateY(-6px);
 }
 
-.project-visual:hover img {
-  filter: brightness(1.08);
+.project-frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: rgb(var(--fg) / 0.04);
 }
 
 .experience-glow {
   background:
-    radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.035), transparent 25%),
-    linear-gradient(to right, transparent 33%, rgba(255, 255, 255, 0.018) 33.1%, transparent 33.2%);
+    radial-gradient(circle at 15% 25%, rgb(var(--accent) / 0.07), transparent 28%),
+    linear-gradient(to right, transparent 33%, rgb(var(--fg) / 0.02) 33.1%, transparent 33.2%);
 }
 
 @keyframes marquee-scroll {
@@ -285,7 +278,7 @@
     height: 2.75rem;
   }
 
-  .project-visual {
+  .project-frame {
     aspect-ratio: 16 / 11;
   }
 }
@@ -301,7 +294,6 @@
 
   .glass-card,
   .project-visual,
-  .project-visual img,
   .marquee-item,
   .brand-logo,
   .marquee-tooltip {

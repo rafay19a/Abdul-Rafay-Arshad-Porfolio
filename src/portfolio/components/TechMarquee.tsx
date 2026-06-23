@@ -155,13 +155,13 @@ const TechnologySet = ({ hidden = false }: { hidden?: boolean }) => (
 
 export const TechMarquee = () => {
   return (
-    <section className="tech-marquee border-y border-white/[0.07]" aria-label="Technology stack">
+    <section className="theme-dark bg-bg text-fg tech-marquee border-y border-fg/[0.07]" aria-label="Technology stack">
       <div className="max-w-screen-2xl mx-auto px-6 md:px-12 mb-1 md:mb-2 flex items-center justify-between gap-6">
         <div className="flex items-center gap-4">
-          <span className="h-px w-8 bg-white/25" aria-hidden="true" />
-          <p className="text-[9px] uppercase tracking-[0.42em] text-white/40">Tools behind the work</p>
+          <span className="h-px w-8 bg-accent/60" aria-hidden="true" />
+          <p className="text-[9px] uppercase tracking-[0.42em] text-fg/40">Tools behind the work</p>
         </div>
-        <span className="hidden md:block text-[9px] uppercase tracking-[0.3em] text-white/20">Built across the modern stack</span>
+        <span className="hidden md:block text-[9px] uppercase tracking-[0.3em] text-fg/20">Built across the modern stack</span>
       </div>
 
       <div className="marquee-shell">

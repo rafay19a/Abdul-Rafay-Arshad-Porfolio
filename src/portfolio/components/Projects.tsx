@@ -60,14 +60,14 @@ const projects = [
 
 export const Projects = () => {
   return (
-    <section id="projects" className="pt-20 pb-28 md:pt-28 md:pb-40 bg-black px-6 md:px-12 relative">
+    <section id="projects" className="theme-dark pt-20 pb-28 md:pt-28 md:pb-40 bg-bg text-fg px-6 md:px-12 relative">
       <div className="max-w-screen-2xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end mb-20 md:mb-28 border-b border-white/10 pb-12 md:pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end mb-20 md:mb-28 border-b border-fg/10 pb-12 md:pb-16">
           <div className="md:col-span-7">
-            <span className="text-[9px] uppercase tracking-[0.4em] text-white/35 block mb-6">01 / Portfolio</span>
+            <span className="text-[9px] uppercase tracking-[0.4em] text-fg/45 block mb-6">02 / Portfolio</span>
             <h2 className="text-[15vw] md:text-[6vw] leading-[0.9] font-medium tracking-tighter-premium">Selected<br />Works.</h2>
           </div>
-          <p className="md:col-span-4 md:col-start-9 text-white/45 max-w-md font-light text-base md:text-lg leading-relaxed">
+          <p className="md:col-span-4 md:col-start-9 text-fg/45 max-w-md font-light text-base md:text-lg leading-relaxed">
             Product-minded engineering across AI, commerce, hospitality, and travel. Each build pairs a measurable outcome with a distinct digital experience.
           </p>
         </div>
@@ -91,31 +91,32 @@ export const Projects = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`View ${project.title} project`}
-                    data-cursor="view"
-                    className="project-visual block"
+                    className="project-visual block cursor-none"
                   >
-                    <img
-                      src={project.image}
-                      alt={`${project.title} homepage`}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]"
-                    />
-                    <span className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/[0.03]" aria-hidden="true" />
-                    <span className="absolute top-4 left-4 md:top-6 md:left-6 rounded-full border border-white/15 bg-black/45 backdrop-blur-md px-4 py-2 text-[9px] uppercase tracking-[0.28em] text-white/70">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
+                    <div className="project-frame">
+                      <img
+                        src={project.image}
+                        alt={`${project.title} homepage`}
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.05]"
+                      />
+                      <span className="absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-accent/[0.05] transition-opacity duration-500 group-hover:opacity-70" aria-hidden="true" />
+                      <span className="absolute top-4 left-4 md:top-6 md:left-6 rounded-full border border-accent/40 bg-navy-950/55 backdrop-blur-md px-4 py-2 text-[9px] uppercase tracking-[0.28em] text-white/80">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    </div>
                   </a>
                 </div>
 
-                <div className={`order-2 md:col-span-5 flex flex-col justify-between border-t border-white/10 pt-6 md:py-6 ${isReversed ? 'md:order-1' : 'md:order-2'}`}>
+                <div className={`order-2 md:col-span-5 flex flex-col justify-between border-t border-fg/10 pt-6 md:py-6 ${isReversed ? 'md:order-1' : 'md:order-2'}`}>
                   <div>
                     <div className="flex justify-between gap-6 items-start mb-10">
-                      <span className="text-[9px] uppercase tracking-[0.3em] text-white/35">{project.category}</span>
-                      <span className="text-[9px] uppercase tracking-[0.18em] text-right font-medium text-white/70">{project.impact}</span>
+                      <span className="text-[9px] uppercase tracking-[0.3em] text-fg/35">{project.category}</span>
+                      <span className="text-[9px] uppercase tracking-[0.18em] text-right font-medium text-fg/70">{project.impact}</span>
                     </div>
 
                     <h3 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter-premium mb-6 transition-transform duration-500 group-hover:translate-x-1">{project.title}</h3>
-                    <p className="text-white/50 text-base md:text-lg font-light leading-relaxed max-w-xl">
+                    <p className="text-fg/50 text-base md:text-lg font-light leading-relaxed max-w-xl">
                       {project.description}
                     </p>
                   </div>
@@ -123,10 +124,10 @@ export const Projects = () => {
                   <div className="mt-10 md:mt-16">
                     <div className="flex flex-wrap gap-2 mb-8">
                       {project.tags.map(tag => (
-                        <span key={tag} className="rounded-full border border-white/10 px-3 py-1.5 text-[9px] uppercase tracking-widest text-white/35 transition-colors group-hover:border-white/20 group-hover:text-white/55">{tag}</span>
+                        <span key={tag} className="rounded-full border border-fg/10 px-3 py-1.5 text-[9px] uppercase tracking-widest text-fg/35 transition-colors group-hover:border-fg/30 group-hover:text-fg/60">{tag}</span>
                       ))}
                     </div>
-                    <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] font-bold border-b border-white/20 pb-2 hover:border-white transition-colors">
+                    <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-3 text-[10px] uppercase tracking-[0.3em] font-bold border-b border-fg/20 pb-2 hover:border-fg hover:text-fg transition-colors">
                       View Project <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                     </a>
                   </div>
